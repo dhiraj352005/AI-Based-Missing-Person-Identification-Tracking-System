@@ -1,253 +1,818 @@
-# Missing Person Identification System
+<div align="center">
 
-![Issues](https://img.shields.io/github/issues/gaganmanku96/Finding-missing-person-using-AI) ![Stars](https://img.shields.io/github/stars/gaganmanku96/Finding-missing-person-using-AI?style=social)
-![CodeRabbit Reviews](https://img.shields.io/coderabbit/prs/github/gaganmanku96/Finding-missing-person-using-AI?utm_source=oss&utm_medium=github&utm_campaign=gaganmanku96%2FFinding-missing-person-using-AI&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
+# 🔍 AI-Based Missing Person Identification & Tracking System
 
-![Streamlit](https://img.shields.io/badge/Streamlit-000000?style=for-the-badge&logo=streamlit&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-000000?style=for-the-badge&logo=mediapipe&logoColor=white)
-![Python](https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-000000?style=for-the-badge&logo=sqlite&logoColor=white)
+### Artificial Intelligence | Deep Learning | Generative AI | Data Analytics | Computer Vision
 
-> [![LinkedIn](https://i.stack.imgur.com/gVE0j.png) Endorse on LinkedIn](https://www.linkedin.com/in/gaganmanku96/) if this project was helpful.
+An AI-powered platform designed to assist in identifying and tracking missing persons through facial recognition, intelligent image processing, predictive matching, and interactive geospatial analytics.
 
----
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge&logo=mediapipe&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Deep Learning](https://img.shields.io/badge/Deep_Learning-8A2BE2?style=for-the-badge)
+![Generative AI](https://img.shields.io/badge/Generative_AI-10A37F?style=for-the-badge)
+![Data Analytics](https://img.shields.io/badge/Data_Analytics-0078D4?style=for-the-badge)
 
-> **Disclaimer**
->
-> All images of individuals appearing in the screenshots and used as sample data in this project were sourced from the internet solely for the purpose of demonstrating the facial recognition pipeline in a non-commercial, educational context. These images are the property of their respective owners. No claim of ownership is made. If you are the rights holder of any image and wish it to be removed, please open an issue and it will be taken down promptly.
->
-> This project does not store, distribute, or commercialise any personal images. The face data derived from sample images (landmark vectors) is used only locally for matching demonstration and is not shared with any third party.
+<br>
 
----
+**[Overview](#-project-overview) • [Features](#-key-features) • [Architecture](#-system-architecture) • [Screenshots](#-application-screenshots) • [Installation](#-installation-and-setup) • [Research](#-research-and-innovation)**
 
-## Table of Contents
-
-- [The Problem](#the-problem)
-- [A Case, Start to Finish](#a-case-start-to-finish)
-- [How It Works](#how-it-works)
-- [Features](#features)
-- [Getting Started](#getting-started)
-- [Configuring Login Credentials](#configuring-login-credentials)
-- [Seeding Demo Data](#seeding-demo-data)
-- [Tech Stack](#tech-stack)
-- [FAQ](#faq)
+</div>
 
 ---
 
-## The Problem
+## 📌 Project Overview
 
-Hundreds of people — mostly children — go missing every day in India. When a sighting is reported, officers have to manually compare photos, sift through paperwork, and coordinate across stations. By the time a match is confirmed, the trail has often gone cold.
+The **AI-Based Missing Person Identification & Tracking System** is an intelligent application that integrates Artificial Intelligence, Machine Learning, Deep Learning, Generative AI, Computer Vision, and Data Analytics to assist in identifying missing individuals.
 
----
+The system processes structured and unstructured data, including personal records, facial images, video footage, and geographical information, to generate potential matches and support investigations.
 
-## A Case, Start to Finish
+It combines facial feature extraction, similarity-based matching, synthetic facial appearance research, and interactive dashboards into a centralized case management platform.
 
-**Step 1 — Family files a report. Officer registers the case.**
+The project also investigates how changes in facial appearance affect the reliability of facial recognition systems.
 
-A family in Haridwar reports their child missing. An officer opens the portal, uploads a photo, and the AI immediately detects the face and extracts a 468-point mesh — no manual tagging needed.
-
-<img src="./assets/screenshots/register_new_case.png" alt="Register New Case — face detected with bounding box" width="700"/>
-
----
-
-**Step 2 — The dashboard tracks every open case.**
-
-The officer's home screen shows live counts of found and not-found cases, and a map that plots where cases are concentrated across India.
-
-<img src="./assets/screenshots/homepage.png" alt="Officer dashboard with case counts and India map" width="700"/>
+> [!IMPORTANT]
+> This is an academic research prototype. Facial recognition results represent potential matches and require independent human verification before confirming an individual's identity.
 
 ---
 
-**Step 3 — A member of the public submits a sighting.**
+## 🎯 Problem Statement
 
-Someone recognises the person and submits a photo through the public portal (no login required). The same face mesh is extracted and stored.
+Traditional missing-person identification processes face several challenges:
 
-When an admin clicks **Match Cases**, the KNN model compares all sightings against all open cases. If a face is close enough, the case is automatically flipped to **Found** and the complainant is notified by email.
+- Manual comparison of large volumes of photographs.
+- Difficulty identifying individuals after changes in physical appearance.
+- Limited integration between case records and public sightings.
+- Time-consuming verification and investigation procedures.
+- Lack of centralized geographical visualization.
+- Difficulty analyzing structured and unstructured information together.
 
-<img src="./assets/screenshots/view_cases.png" alt="View cases — Found status with sighting location and submitter details" width="700"/>
-
----
-
-**Step 4 — The city map tells the bigger picture.**
-
-Admins can see which cities have the most unresolved cases and track resolution rates over time.
-
-<img src="./assets/screenshots/cases_by_city.png" alt="Cases by city — India map with city summary table" width="700"/>
+This project addresses these challenges through AI-assisted facial matching, automated data processing, centralized case management, and interactive visual analytics.
 
 ---
 
-## How It Works
+## 🚀 Key Features
 
-1. **Officer registers a case** → uploads a photo → AI extracts a 468-point face mesh
-2. **Public submits a sighting** → uploads a photo or video → same extraction
-3. **Admin clicks Refresh** → KNN matches faces across both datasets → email sent to complainant on match
-
-No manual photo comparison. No paperwork pile-up.
-
----
-
-## Features
-
-| Feature | Details |
-|---|---|
-| Face detection | MediaPipe Face Landmarker — highlights detected faces, handles multiple people in frame |
-| AI matching | KNN on 1,404-dimensional face vectors; shows confidence % |
-| Video sightings | Upload a video — unique faces extracted automatically per frame |
-| Live map | Dashboard map showing case density by city across India |
-| Email alerts | Auto-notifies complainant email when a match is confirmed |
-| Role-based access | Admins can match, edit, delete; Officers can register and view |
-| Public portal | Separate mobile-friendly submission page, no login needed |
+| Feature | Description |
+|---------|-------------|
+| 🧠 AI-Powered Identification | Intelligent facial matching using machine learning and computer vision |
+| 🤖 Deep Learning | CNN-based facial representations and TensorFlow experiments |
+| ✨ Generative AI | Research into synthetic facial appearance variations |
+| 👤 Facial Recognition | MediaPipe facial landmarks and OpenCV SFace embeddings |
+| 📸 Image Processing | Automated face detection and feature extraction |
+| 🎥 Video Analysis | Frame extraction and facial analysis from uploaded videos |
+| 📊 Data Analytics | Analysis of case records, matching results, and geographical distributions |
+| 📈 Interactive Dashboard | Visualization of registered, resolved, and unresolved cases |
+| 🗺️ Geospatial Visualization | Interactive city-level maps using Folium |
+| 🔍 Intelligent Matching | K-Nearest Neighbors and similarity-based matching |
+| 🗄️ Database Management | Centralized storage and retrieval of case information |
+| 📧 Email Notifications | Automated SMTP-based match notifications |
+| 🔐 Role-Based Access | Separate permissions for administrators and officers |
+| 📱 Public Portal | Mobile-friendly image and video submission interface |
+| 🧪 Robustness Evaluation | Comparative analysis of facial appearance variations |
 
 ---
 
-## Getting Started
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A["Missing Person Registration"] --> B["Data Collection"]
+    C["Public Sighting Submission"] --> B
+
+    B --> D["Data Preprocessing"]
+
+    D --> E["Image and Video Processing"]
+    D --> F["Structured Case Records"]
+
+    E --> G["OpenCV and MediaPipe"]
+    G --> H["Facial Feature Extraction"]
+
+    H --> I["CNN Facial Embeddings"]
+    H --> J["Facial Landmark Vectors"]
+
+    I --> K["Similarity Matching"]
+    J --> K
+
+    F --> L["Centralized Database"]
+    L --> K
+
+    K --> M["Candidate Match Results"]
+
+    M --> N["Human Verification"]
+    M --> O["Case Dashboard"]
+
+    O --> P["Geospatial Visualization"]
+    O --> Q["Case Analytics"]
+
+    N --> R["Investigation and Follow-up"]
+```
+
+---
+
+## 🧠 Artificial Intelligence & Machine Learning
+
+### 1. Deep Learning and CNN
+
+Convolutional Neural Networks (CNNs) are used to learn and represent facial features for similarity analysis.
+
+The project incorporates:
+
+- TensorFlow-based deep learning experiments.
+- CNN-based facial feature representations.
+- OpenCV SFace facial embeddings.
+- 128-dimensional facial feature vectors.
+- Facial similarity analysis.
+- Feature-based candidate matching.
+
+Deep learning enables the system to represent complex facial characteristics numerically for comparison.
+
+---
+
+### 2. Computer Vision
+
+The computer vision pipeline processes images and video frames to detect faces and extract meaningful facial features.
+
+#### Technologies Used
+
+- OpenCV
+- MediaPipe Face Landmarker
+- OpenCV YuNet
+- OpenCV SFace
+- Facial Landmark Extraction
+- Image Preprocessing
+- Video Frame Extraction
+
+#### Processing Pipeline
+
+```mermaid
+flowchart LR
+    A["Input Image"] --> B["Face Detection"]
+    B --> C["Feature Extraction"]
+    C --> D["Feature Vector"]
+    D --> E["Face Matching"]
+```
+
+The system supports both image-based and video-based submissions.
+
+---
+
+### 3. K-Nearest Neighbors (KNN)
+
+The K-Nearest Neighbors algorithm compares extracted facial feature vectors against registered records to identify the closest candidates.
+
+#### Euclidean Distance
+
+The similarity between two facial feature vectors can be evaluated using Euclidean distance.
+
+$$
+d(x,y) = \sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}
+$$
+
+Where:
+
+- **x** represents the input facial feature vector.
+- **y** represents the registered facial feature vector.
+- **n** represents the number of features.
+- A smaller distance indicates greater similarity.
+
+#### Matching Outcomes
+
+| Result | Interpretation |
+|--------|----------------|
+| 🟢 Match | Strong similarity requiring verification |
+| 🟡 Possible Match | Candidate requiring additional investigation |
+| 🔴 No Match | Insufficient similarity under the selected threshold |
+
+> Similarity scores should not be interpreted as calibrated probabilities of identity.
+
+---
+
+## ✨ Generative AI & Synthetic Data
+
+A key research component of this project investigates the impact of changes in facial appearance on recognition performance.
+
+The project explores **Generative AI and synthetic facial data** to evaluate how appearance variations influence matching results.
+
+### Microsoft DigiFace-1M Dataset
+
+The research uses the Microsoft DigiFace-1M synthetic facial dataset to study controlled changes in facial appearance.
+
+🔗 [Microsoft DigiFace-1M Dataset](https://github.com/microsoft/DigiFace1M)
+
+### Facial Appearance Variations
+
+| Variation | Research Objective |
+|-----------|--------------------|
+| Original Image | Establish baseline matching performance |
+| Moustache | Evaluate changes caused by facial hair |
+| Beard | Analyze changes in lower facial appearance |
+| Hairstyle | Evaluate hairstyle-related variations |
+| Hair Colour | Analyze colour-based appearance changes |
+| Combined Variations | Evaluate multiple appearance modifications |
+
+### Research Workflow
+
+```mermaid
+flowchart TD
+    A["Synthetic Reference Image"] --> B["Appearance Variation"]
+
+    B --> C["Beard and Moustache"]
+    B --> D["Hairstyle"]
+    B --> E["Hair Colour"]
+    B --> F["Combined Variations"]
+
+    C --> G["Facial Feature Extraction"]
+    D --> G
+    E --> G
+    F --> G
+
+    A --> H["Baseline Matching"]
+
+    G --> I["Modified Image Matching"]
+
+    H --> J["Comparative Analysis"]
+    I --> J
+
+    J --> K["Robustness Evaluation"]
+```
+
+The objective is to understand whether an individual's identity can still be matched when visible facial characteristics change.
+
+---
+
+## 📊 Data Analytics & Visualization
+
+The project combines structured and unstructured data to support investigation and analytical decision-making.
+
+### Data Sources
+
+| Structured Data | Unstructured Data |
+|-----------------|-------------------|
+| Case ID | Facial Images |
+| Personal Details | Uploaded Photographs |
+| Age | Video Footage |
+| Gender | Extracted Video Frames |
+| City | Facial Appearance Variations |
+| Last-Seen Location | Synthetic Facial Images |
+| Case Status | Public Sighting Images |
+
+### Data Processing Pipeline
+
+- Data collection and preprocessing.
+- Facial feature extraction.
+- Numerical feature representation.
+- Database storage and retrieval.
+- Similarity and distance analysis.
+- Comparative performance evaluation.
+- Geographical data visualization.
+- Dashboard-based reporting.
+
+### Dashboard Analytics
+
+The interactive dashboard provides:
+
+- 📌 Total registered missing-person cases.
+- ✅ Found and unresolved case counts.
+- 📍 City-wise case distribution.
+- 🗺️ Geographical visualization of reported cases.
+- 🔎 Search and filtering capabilities.
+- 📊 Case status analysis.
+- 📷 Potential match information.
+
+### Analytics Technology Stack
+
+| Technology | Application |
+|------------|-------------|
+| Python | Data processing and analysis |
+| SQLite | Structured data storage and querying |
+| SQLModel | Database models and operations |
+| Streamlit | Interactive dashboards |
+| Folium | Geospatial data visualization |
+| Scikit-learn | Machine learning and similarity analysis |
+| OpenCV | Unstructured image and video processing |
+| TensorFlow | Deep learning experiments |
+
+---
+
+## 📸 Application Screenshots
+
+### 1. Missing Person Registration
+
+Authorized officers can register a missing-person case by entering personal information, uploading a reference photograph, and providing last-seen location details.
+
+The system automatically detects facial features for subsequent matching.
+
+<div align="center">
+
+<img src="./assets/screenshots/register_new_case.png" alt="Missing Person Registration" width="900"/>
+
+</div>
+
+---
+
+### 2. Case Management Dashboard
+
+The dashboard provides centralized access to registered cases, potential matches, sighting information, and case status.
+
+Administrators can review matching results and manage case information.
+
+<div align="center">
+
+<img src="./assets/screenshots/view_cases.png" alt="Case Management Dashboard" width="900"/>
+
+</div>
+
+---
+
+### 3. Geospatial Data Visualization
+
+Interactive maps provide geographical insights into the distribution of missing-person cases across different cities.
+
+The dashboard helps users identify areas with higher concentrations of reported cases and compare city-level statistics.
+
+<div align="center">
+
+<img src="./assets/screenshots/cases_by_city.png" alt="Geospatial Data Analytics Dashboard" width="900"/>
+
+</div>
+
+---
+
+## ⚙️ Technology Stack
+
+### Artificial Intelligence & Machine Learning
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![CNN](https://img.shields.io/badge/CNN-8A2BE2?style=for-the-badge)
+![KNN](https://img.shields.io/badge/KNN-006400?style=for-the-badge)
+![Generative AI](https://img.shields.io/badge/Generative_AI-10A37F?style=for-the-badge)
+
+### Computer Vision
+
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7?style=for-the-badge&logo=mediapipe&logoColor=white)
+![ONNX](https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white)
+
+### Application & Visualization
+
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Folium](https://img.shields.io/badge/Folium-77B829?style=for-the-badge&logo=folium&logoColor=white)
+![Mapbox](https://img.shields.io/badge/Mapbox-000000?style=for-the-badge&logo=mapbox&logoColor=white)
+
+### Database & Security
+
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+### Development Tools
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+
+---
+
+## 👥 User Roles & Access Control
+
+| Functionality | Admin | Officer | Public |
+|---------------|:-----:|:-------:|:------:|
+| Register Missing Person | ✅ | ✅ | ❌ |
+| View All Cases | ✅ | ❌ | ❌ |
+| View Own Registered Cases | ✅ | ✅ | ❌ |
+| Submit Public Sightings | — | — | ✅ |
+| Upload Sighting Images and Videos | — | — | ✅ |
+| Execute Face Matching | ✅ | ❌ | ❌ |
+| Edit Cases | ✅ | ❌ | ❌ |
+| Delete Cases | ✅ | ❌ | ❌ |
+
+---
+
+## 💻 Installation and Setup
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Python
+- Git
+- pip
+- Virtual Environment
+
+### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/gaganmanku96/Finding-missing-person-using-AI.git
-cd Finding-missing-person-using-AI
-pip install -r requirements.txt
+git clone https://github.com/dhiraj352005/AI-Based-Missing-Person-Identification-Tracking-System.git
+
+cd AI-Based-Missing-Person-Identification-Tracking-System
 ```
 
-Run the officer/admin portal:
+### Step 2 — Create a Virtual Environment
+
 ```bash
-streamlit run Home.py
+python -m venv .venv
 ```
 
-Run the public submission portal:
+**Windows**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+
 ```bash
-streamlit run mobile_app.py
+source .venv/bin/activate
 ```
 
-The SQLite database and face landmarker model (~30 MB, auto-downloaded on first use) are created automatically.
+### Step 3 — Install Dependencies
 
-### Optional: Email notifications
+```bash
+python -m pip install -r requirements.txt
+```
 
-Set these environment variables to enable email alerts on match:
+### Step 4 — Configure Environment Variables
+
+Copy `.env.example` to `.env` and configure the required environment variables.
+
+```env
+MAPBOX_TOKEN=your_mapbox_token
+
+SMTP_HOST=your_smtp_host
+SMTP_PORT=587
+SMTP_USER=your_email
+SMTP_PASSWORD=your_app_password
 ```
-SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
+
+> [!WARNING]
+> Never commit actual passwords, API keys, database files, or sensitive personal information to GitHub.
+
+### Step 5 — Run the Admin and Officer Portal
+
+```bash
+streamlit run Home.py --server.port 8501
 ```
-The complainant's email entered during case registration is used as the recipient.
+
+Open the application at:
+
+🌐 http://localhost:8501
+
+### Step 6 — Run the Public Submission Portal
+
+Open another terminal and execute:
+
+```bash
+streamlit run mobile_app.py --server.port 8502
+```
+
+🌐 http://localhost:8502
+
+The SQLite database and required facial recognition models are initialized automatically on first use.
 
 ---
 
-## Configuring Login Credentials
+## 🔐 Configuring Login Credentials
 
-Credentials are stored in `login_config.yml`. To add or change a user:
+Copy `login_config.example.yml` to `login_config.yml` when using local YAML authentication.
 
-**1. Generate a bcrypt password hash:**
+<details>
+<summary><b>Click to view authentication configuration</b></summary>
+
+### Generate a Password Hash
+
 ```python
 import bcrypt
-print(bcrypt.hashpw(b"your_password", bcrypt.gensalt()).decode())
+import getpass
+
+password = getpass.getpass("Enter password: ")
+
+hashed_password = bcrypt.hashpw(
+    password.encode(),
+    bcrypt.gensalt()
+)
+
+print(hashed_password.decode())
 ```
 
-**2. Edit `login_config.yml`:**
+### Configure Users
+
 ```yaml
 credentials:
   usernames:
-    your_username:               # used as the login username
-      name: Your Display Name
-      email: you@example.com
-      city: Delhi
-      area: Sector 1
-      role: Admin                # Admin or Officer
-      password: '$2b$12$...'     # paste the hash from step 1
+    demo_officer:
+      name: Demo Officer
+      email: officer@example.com
+      city: Pune
+      area: Pimpri Chinchwad
+      role: Officer
+      password: 'YOUR_GENERATED_PASSWORD_HASH'
 ```
 
-**Roles:**
-| Role | Permissions |
-|---|---|
-| Admin | Register cases, view all cases, trigger matching, edit/delete cases |
-| Officer | Register cases, view own cases |
+Supported roles:
 
-> `login_config.yml` is git-ignored by default. Never commit real credentials.
+- Admin
+- Officer
+
+Multiple users can be configured according to application requirements.
+
+</details>
 
 ---
 
-## Seeding Demo Data
+## 🗃️ Seeding Demo Data
 
-The `scripts/` folder contains two utilities for populating the database with demo data.
+The application supports bulk uploading of sample records for testing and demonstration.
 
-### Step 1 — Download sample images
+Use synthetic or authorized sample images in the following directories.
+
+```text
+scripts/
+└── bulk_data/
+    ├── reported/
+    └── publicly_seen/
+```
+
+| Directory | Purpose |
+|-----------|---------|
+| `reported/` | Missing-person reference images |
+| `publicly_seen/` | Public sighting images |
+
+### Run Bulk Upload
 
 ```bash
-# Download ~2 images per celebrity into scripts/bulk_data/reported/
-uv run scripts/download_celebrity_images.py --dest reported
-
-# Or split across both folders (reported + publicly_seen)
-uv run scripts/download_celebrity_images.py --dest both
+python scripts/bulk_upload.py --officer demo_officer
 ```
 
-This uses DuckDuckGo image search — no API key needed.
+The bulk upload utility:
 
-You can also drop your own images directly into:
-```
-scripts/bulk_data/reported/        ← missing person cases
-scripts/bulk_data/publicly_seen/   ← public sighting submissions
-```
+- Processes uploaded facial images.
+- Extracts facial landmarks.
+- Skips images without detectable faces.
+- Generates sample case metadata.
+- Inserts records into the SQLite database.
+- Stores image resources for application display.
 
-### Step 2 — Run the bulk upload
-
-```bash
-python scripts/bulk_upload.py
-```
-
-This processes every image in both folders:
-- Extracts a face mesh using MediaPipe (images with no detectable face are skipped)
-- Generates realistic metadata (names, cities, Aadhaar numbers, last-seen locations)
-- Inserts records into the SQLite database
-- Copies images to `resources/` so the app can display them
-
-By default `submitted_by` is set to `gagan` (the username in the default `login_config.yml`). If you've changed your username, pass it explicitly:
-
-```bash
-python scripts/bulk_upload.py --officer your_username
-```
-
-To reset and re-seed from scratch:
-```bash
-sqlite3 sqlite_database.db "DELETE FROM registeredcases; DELETE FROM publicsubmissions;"
-python scripts/bulk_upload.py
-```
+Use your configured officer username when running the script.
 
 ---
 
-## Tech Stack
+## 🔬 Research and Innovation
 
-- **Streamlit** — UI for both portals
-- **MediaPipe Tasks** — face mesh landmark extraction (468 points × 3D)
-- **scikit-learn KNN** — face matching
-- **SQLModel + SQLite** — data storage
-- **Folium** — interactive map
-- **OpenCV** — video frame extraction
+### Research Paper
+
+**AI-Based Missing Person Identification and Tracking System**
+
+🏫 Department of Information Technology  
+🎓 Pimpri Chinchwad College of Engineering (PCCOE), Pune
+
+### Research Objectives
+
+- Investigate the impact of facial appearance changes on recognition performance.
+- Evaluate the effectiveness of synthetic facial data.
+- Analyze matching reliability under controlled appearance variations.
+- Explore deep learning-based facial representations.
+- Integrate AI-assisted identification with centralized case management.
+- Support investigation through interactive data visualization.
+
+### Research Contributions
+
+| Area | Contribution |
+|------|-------------|
+| Artificial Intelligence | AI-assisted candidate identification |
+| Deep Learning | CNN-based facial representations |
+| Generative AI | Synthetic appearance variation research |
+| Machine Learning | KNN-based facial similarity matching |
+| Data Analytics | Comparative analysis of matching results |
+| Computer Vision | Facial landmark and image processing |
+| Geospatial Analytics | Location-based case visualization |
+| Software Engineering | Integrated case management platform |
 
 ---
 
-## FAQ
+## 📈 Model Evaluation
 
-**Q: Can I run this without an internet connection?**
-The face landmarker model (~30 MB) is downloaded once on first run and cached locally. After that, both portals work fully offline.
+The research framework evaluates facial matching using the following performance metrics.
 
-**Q: How accurate is the face matching?**
-Accuracy depends heavily on photo quality. Front-facing, well-lit photos work best. The confidence score shown on each match reflects KNN distance — higher is a stronger match.
+### Accuracy
 
-**Q: Can I add multiple officers?**
-Yes. Add as many usernames as needed to `login_config.yml`. Each officer sees only their own registered cases; Admins see all cases.
+$$
+Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+$$
 
-**Q: The map doesn't show a city I entered.**
-The map uses a built-in city → coordinates lookup. If a city is missing, open an issue or add it to the `CITY_COORDS` dict in `Home.py`.
+### Precision
 
-**Q: Where is the data stored?**
-Everything is in `sqlite_database.db` (git-ignored) in the project root. Images are stored as JPGs in `resources/` (also git-ignored). Nothing is sent to any external server.
+$$
+Precision = \frac{TP}{TP + FP}
+$$
 
-**Q: How do I reset the database?**
+### Recall
+
+$$
+Recall = \frac{TP}{TP + FN}
+$$
+
+### F1-Score
+
+$$
+F1 = 2 \times \frac{Precision \times Recall}{Precision + Recall}
+$$
+
+### Appearance Variation Analysis
+
+The change in facial matching score is evaluated by comparing original and modified facial images.
+
+$$
+\Delta_v = S_v - S_0
+$$
+
+Where:
+
+- **S₀** represents the original matching score.
+- **Sᵥ** represents the modified appearance matching score.
+- **Δᵥ** represents the change in matching performance.
+
+The evaluation helps determine how facial appearance modifications influence recognition reliability.
+
+> [!NOTE]
+> Final benchmark results are pending. Performance depends on dataset composition, image quality, feature extraction, matching thresholds, and experimental conditions.
+
+---
+
+## 🔒 Security and Privacy
+
+The project handles potentially sensitive personal and biometric information.
+
+Key security and privacy considerations include:
+
+- Role-based access control.
+- Password hashing.
+- Authentication and session management.
+- Restricted access to registered case information.
+- Local storage configuration.
+- Environment-based credential management.
+- Human verification of potential matches.
+
+### Responsible AI
+
+- Facial recognition results must be independently verified.
+- Similarity scores cannot establish identity on their own.
+- Synthetic data is preferred for research and public demonstrations.
+- Personal information should never be exposed through public repositories.
+- Automated status updates should be reviewed before real-world action.
+
+> [!CAUTION]
+> The demonstration workflow can automatically update case status and send email notifications when matching conditions are satisfied. Use synthetic records and test email accounts during demonstrations.
+
+---
+
+## 🔮 Future Enhancements
+
+- [ ] Real-time CCTV integration
+- [ ] FaceNet and ArcFace model evaluation
+- [ ] Age progression and regression research
+- [ ] Advanced Generative AI-based appearance simulation
+- [ ] Enhanced analytical dashboards
+- [ ] Mobile application development
+- [ ] Multilingual public submission portal
+- [ ] Cloud-based deployment
+- [ ] Advanced model performance monitoring
+- [ ] Improved facial recognition under poor lighting
+- [ ] Enhanced privacy and audit mechanisms
+- [ ] Integration with authorized centralized missing-person databases
+
+---
+
+## ❓ Frequently Asked Questions
+
+<details>
+<summary><b>Can the application work offline?</b></summary>
+
+Facial recognition models are downloaded during initial setup and cached locally. Local processing can work afterward, although online maps and email notifications may still require an internet connection.
+
+</details>
+
+<details>
+<summary><b>How accurate is facial recognition?</b></summary>
+
+Performance depends on image quality, lighting, facial orientation, appearance variations, and the selected matching threshold. Front-facing, well-lit images generally provide better input quality.
+
+</details>
+
+<details>
+<summary><b>Can multiple officers use the system?</b></summary>
+
+Yes. Multiple officer accounts can be configured. Officers can access their own registered cases, while administrators can manage all cases.
+
+</details>
+
+<details>
+<summary><b>Where is the application data stored?</b></summary>
+
+The local configuration stores structured records in `sqlite_database.db` and image resources in the `resources/` directory.
+
+</details>
+
+<details>
+<summary><b>What happens when a city is missing from the map?</b></summary>
+
+Check the `CITY_COORDS` dictionary in `Home.py` and add the required geographical coordinates.
+
+</details>
+
+<details>
+<summary><b>Can the public portal be hosted separately?</b></summary>
+
+Yes. The officer and public portals use separate Streamlit entry points. Both require access to the appropriate shared database and image resources.
+
+</details>
+
+---
+
+## 📚 References and Acknowledgements
+
+This project uses or draws inspiration from the following technologies and research resources.
+
+- [Microsoft DigiFace-1M](https://github.com/microsoft/DigiFace1M)
+- [TensorFlow](https://www.tensorflow.org/)
+- [OpenCV](https://opencv.org/)
+- [Google MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker)
+- [Scikit-Learn](https://scikit-learn.org/)
+- [Streamlit](https://streamlit.io/)
+- [Folium](https://python-visualization.github.io/folium/)
+- [SQLModel](https://sqlmodel.tiangolo.com/)
+- [OpenCV Zoo](https://github.com/opencv/opencv_zoo)
+
+---
+
+## 👨‍💻 Research Paper Authors
+
+| Name | Institution |
+|------|-------------|
+| Sachin Sanap | PCCOE, Pune |
+| **[Dhiraj Raut](https://github.com/dhiraj352005)** | PCCOE, Pune |
+| Abhishek Raj | PCCOE, Pune |
+| Vaibhav Hatwate | PCCOE, Pune |
+| Babita Jane | PCCOE, Pune |
+
+**Department of Information Technology**  
+Pimpri Chinchwad College of Engineering, Pune, India.
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+
 ```bash
-sqlite3 sqlite_database.db "DELETE FROM registeredcases; DELETE FROM publicsubmissions;"
+git checkout -b feature/new-feature
 ```
-Or simply delete `sqlite_database.db` — it will be recreated on next run.
 
-**Q: Can the public portal be hosted separately from the officer portal?**
-Yes. They are independent Streamlit apps (`Home.py` and `mobile_app.py`) and share only the SQLite database. Point both to the same database file path and they will work together.
+3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push your branch.
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Open a Pull Request.
+
+
+
+<div align="center">
+
+## 👨‍💻 Connect With Me
+
+### Dhiraj Raut
+
+**B.Tech Information Technology | PCCOE Pune | 2027**
+
+**Software Development • Artificial Intelligence • Machine Learning • Data Analytics**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dhirajuraut/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dhiraj352005)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/dhiraj_raut05/)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dhiraj352005@gmail.com)
 
 ---
 
-*Thanks to the [MediaPipe](https://mediapipe.dev/) team for the open-source face landmarker model.*
+### ⭐ If you find this project useful, consider giving it a star!
+
+**Building intelligent solutions for real-world social challenges.**
+
+</div>
